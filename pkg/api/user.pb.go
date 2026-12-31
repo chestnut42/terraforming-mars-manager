@@ -217,10 +217,15 @@ func (x *User) GetElo() int32 {
 
 // EloHistoryEntry is an elo change caused by a single finished game.
 type EloHistoryEntry struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	FinishedAt    *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=finished_at,json=finishedAt,proto3" json:"finished_at,omitempty"`
-	OldElo        int32                  `protobuf:"varint,2,opt,name=old_elo,json=oldElo,proto3" json:"old_elo,omitempty"`
-	NewElo        int32                  `protobuf:"varint,3,opt,name=new_elo,json=newElo,proto3" json:"new_elo,omitempty"`
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	FinishedAt *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=finished_at,json=finishedAt,proto3" json:"finished_at,omitempty"`
+	OldElo     int32                  `protobuf:"varint,2,opt,name=old_elo,json=oldElo,proto3" json:"old_elo,omitempty"`
+	NewElo     int32                  `protobuf:"varint,3,opt,name=new_elo,json=newElo,proto3" json:"new_elo,omitempty"`
+	// Place of the user in the game, starting from 1. Tied players share the same place.
+	// 0 if the place is unknown.
+	Place int32 `protobuf:"varint,4,opt,name=place,proto3" json:"place,omitempty"`
+	// True if the user shares the place with another player.
+	Tie           bool `protobuf:"varint,5,opt,name=tie,proto3" json:"tie,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -274,6 +279,20 @@ func (x *EloHistoryEntry) GetNewElo() int32 {
 		return x.NewElo
 	}
 	return 0
+}
+
+func (x *EloHistoryEntry) GetPlace() int32 {
+	if x != nil {
+		return x.Place
+	}
+	return 0
+}
+
+func (x *EloHistoryEntry) GetTie() bool {
+	if x != nil {
+		return x.Tie
+	}
+	return false
 }
 
 type Game struct {
@@ -371,12 +390,14 @@ const file_pkg_api_user_proto_rawDesc = "" +
 	"\x05color\x18\x03 \x01(\x0e2\x10.api.PlayerColorR\x05color\x129\n" +
 	"\n" +
 	"created_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x10\n" +
-	"\x03elo\x18\x05 \x01(\x05R\x03elo\"\x80\x01\n" +
+	"\x03elo\x18\x05 \x01(\x05R\x03elo\"\xa8\x01\n" +
 	"\x0fEloHistoryEntry\x12;\n" +
 	"\vfinished_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"finishedAt\x12\x17\n" +
 	"\aold_elo\x18\x02 \x01(\x05R\x06oldElo\x12\x17\n" +
-	"\anew_elo\x18\x03 \x01(\x05R\x06newElo\"\x88\x02\n" +
+	"\anew_elo\x18\x03 \x01(\x05R\x06newElo\x12\x14\n" +
+	"\x05place\x18\x04 \x01(\x05R\x05place\x12\x10\n" +
+	"\x03tie\x18\x05 \x01(\bR\x03tie\"\x88\x02\n" +
 	"\x04Game\x12\x19\n" +
 	"\bplay_url\x18\x01 \x01(\tR\aplayUrl\x129\n" +
 	"\n" +

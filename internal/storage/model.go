@@ -104,6 +104,8 @@ type EloHistoryEntry struct {
 	FinishedAt time.Time
 	OldElo     int64
 	NewElo     int64
+	Place      int64 // Starts from 1, 0 if unknown
+	Tie        bool  // The place is shared with another player
 }
 
 type EloStateUser struct {
@@ -160,6 +162,34 @@ func (r *GameResults) Scan(value interface{}) error {
 	}
 
 	return json.Unmarshal(b, r)
+}
+
+// place returns the place of the player in the game and whether it is shared with another player.
+// Tied players get the same place, and the places after them are skipped: 1, 1, 3.
+// The place is 0 if there are no pairs with the player.
+func (er *EloResults) place(playerId string) (place int64, tie bool) {
+	for _, pair := range er.Pairs {
+		var score float64
+		switch playerId {
+		case pair.LeftPlayerId:
+			score = pair.LeftPlayerScore
+		case pair.RightPlayerId:
+			score = 1 - pair.LeftPlayerScore
+		default:
+			continue
+		}
+
+		if place == 0 {
+			place = 1
+		}
+		switch score {
+		case 0:
+			place++
+		case 0.5:
+			tie = true
+		}
+	}
+	return place, tie
 }
 
 func (er *EloResults) Value() (driver.Value, error) {

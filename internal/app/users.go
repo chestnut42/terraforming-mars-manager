@@ -195,6 +195,8 @@ func (s *Service) GetEloHistory(ctx context.Context, req *api.GetEloHistory_Requ
 			FinishedAt: timestamppb.New(entry.FinishedAt),
 			OldElo:     int32(entry.OldElo),
 			NewElo:     int32(entry.NewElo),
+			Place:      int32(entry.Place),
+			Tie:        entry.Tie,
 		}
 	}
 	return &api.GetEloHistory_Response{

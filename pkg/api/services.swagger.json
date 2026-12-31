@@ -467,6 +467,15 @@
         "newElo": {
           "type": "integer",
           "format": "int32"
+        },
+        "place": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Place of the user in the game, starting from 1. Tied players share the same place.\n0 if the place is unknown."
+        },
+        "tie": {
+          "type": "boolean",
+          "description": "True if the user shares the place with another player."
         }
       },
       "description": "EloHistoryEntry is an elo change caused by a single finished game."

@@ -961,17 +961,22 @@ func TestStorage_GetEloHistory(t *testing.T) {
 		storage.nowFunc = func() time.Time { return finishedAt }
 		assert.NilError(t, storage.UpdateGameResults(ctx, gameId, &GameResults{Raw: map[string]any{"some": "data"}}))
 	}
-	// The first player of the game always wins 10 points
-	rateGame := func() {
+	// The first player of the game always wins 10 points, score is only used in the pair
+	rateGame := func(score float64) {
 		assert.NilError(t, storage.UpdateElo(ctx, func(_ context.Context, state EloUpdateState) (EloResults, error) {
-			var results EloResults
+			first := state.Game.GameId + " " + state.Game.Players[0].UserId
+			second := state.Game.GameId + " " + state.Game.Players[1].UserId
+			results := EloResults{Pairs: []EloResultsPair{
+				{LeftPlayerId: first, RightPlayerId: second, LeftPlayerScore: score},
+			}}
 			for _, u := range state.Users {
 				delta := int64(-10)
 				if u.UserId == state.Game.Players[0].UserId {
 					delta = 10
 				}
 				results.Players = append(results.Players, EloResultsPlayer{
-					UserId: u.UserId, OldElo: u.Elo, NewElo: u.Elo + delta,
+					PlayerId: state.Game.GameId + " " + u.UserId,
+					UserId:   u.UserId, OldElo: u.Elo, NewElo: u.Elo + delta,
 				})
 			}
 			return results, nil
@@ -979,18 +984,18 @@ func TestStorage_GetEloHistory(t *testing.T) {
 	}
 
 	finishGame("g1", now.Add(1*time.Minute), "user1", "user2")
-	rateGame()
+	rateGame(1)
 	finishGame("g2", now.Add(2*time.Minute), "user2", "user3") // without user1
-	rateGame()
+	rateGame(1)
 	finishGame("g3", now.Add(3*time.Minute), "user1", "user3")
-	rateGame()
+	rateGame(0.5)
 	finishGame("g4", now.Add(4*time.Minute), "user2", "user1")
-	rateGame()
+	rateGame(1)
 	finishGame("g5", now.Add(5*time.Minute), "user1", "user2") // finished, but not rated yet
 
-	entry1 := &EloHistoryEntry{FinishedAt: now.Add(1 * time.Minute), OldElo: 1000, NewElo: 1010}
-	entry3 := &EloHistoryEntry{FinishedAt: now.Add(3 * time.Minute), OldElo: 1010, NewElo: 1020}
-	entry4 := &EloHistoryEntry{FinishedAt: now.Add(4 * time.Minute), OldElo: 1020, NewElo: 1010}
+	entry1 := &EloHistoryEntry{FinishedAt: now.Add(1 * time.Minute), OldElo: 1000, NewElo: 1010, Place: 1}
+	entry3 := &EloHistoryEntry{FinishedAt: now.Add(3 * time.Minute), OldElo: 1010, NewElo: 1020, Place: 1, Tie: true}
+	entry4 := &EloHistoryEntry{FinishedAt: now.Add(4 * time.Minute), OldElo: 1020, NewElo: 1010, Place: 2}
 
 	for _, tt := range []struct {
 		name   string

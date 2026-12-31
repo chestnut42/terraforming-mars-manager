@@ -56,7 +56,8 @@ func New(db *sql.DB) (*Storage, error) {
 	}
 
 	getEloHistory, err := db.Prepare(`
-		SELECT manager_games.finished_at, (player->>'OldElo')::BIGINT, (player->>'NewElo')::BIGINT
+		SELECT manager_games.finished_at, (player->>'OldElo')::BIGINT, (player->>'NewElo')::BIGINT,
+		       player->>'PlayerId', manager_games.elo_results
 			FROM manager_game_players INNER JOIN manager_games ON manager_game_players.game_id = manager_games.id
 			CROSS JOIN LATERAL jsonb_array_elements(manager_games.elo_results->'Players') AS player
 			WHERE manager_game_players.user_id = $1 AND player->>'UserId' = manager_game_players.user_id
@@ -650,9 +651,12 @@ func (s *Storage) GetEloHistory(ctx context.Context, userId string, limit int64)
 	entries := make([]*EloHistoryEntry, 0, limit)
 	for rows.Next() {
 		entry := EloHistoryEntry{}
-		if err := rows.Scan(&entry.FinishedAt, &entry.OldElo, &entry.NewElo); err != nil {
+		var playerId string
+		var results EloResults
+		if err := rows.Scan(&entry.FinishedAt, &entry.OldElo, &entry.NewElo, &playerId, &results); err != nil {
 			return nil, fmt.Errorf("failed to scan a row getEloHistory: %w", err)
 		}
+		entry.Place, entry.Tie = results.place(playerId)
 		entries = append(entries, &entry)
 	}
 	if err := rows.Err(); err != nil {

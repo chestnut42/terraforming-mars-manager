@@ -1,6 +1,6 @@
 export PATH := $(PWD)/bin:$(PATH)
 
-GOLANGLINT_VERSION := 2.11.0
+GOLANGLINT_VERSION := 2.16.0
 PROTOC_VERSION := 28.2
 GOOGLE_API_COMMIT := 0fa9ce880be5ea7c3027015849cd4fbfb04812c5
 GRPC_GATEWAY_VERSION := $(shell go list -m github.com/grpc-ecosystem/grpc-gateway/v2 | cut -d' ' -f2 | cut -c2-)
@@ -26,7 +26,7 @@ default: all
 
 # Tools
 ./bin/golangci-lint: | ./bin
-	curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b ./bin v$(GOLANGLINT_VERSION)
+	curl -sSfL https://golangci-lint.run/install.sh | sh -s -- -b ./bin v$(GOLANGLINT_VERSION)
 
 
 # Proto Tools

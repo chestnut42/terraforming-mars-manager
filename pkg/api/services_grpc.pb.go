@@ -26,6 +26,7 @@ const (
 	Users_UpdateDeviceToken_FullMethodName = "/api.Users/UpdateDeviceToken"
 	Users_SearchUser_FullMethodName        = "/api.Users/SearchUser"
 	Users_GetEloLeaderboard_FullMethodName = "/api.Users/GetEloLeaderboard"
+	Users_GetEloHistory_FullMethodName     = "/api.Users/GetEloHistory"
 )
 
 // UsersClient is the client API for Users service.
@@ -38,6 +39,7 @@ type UsersClient interface {
 	UpdateDeviceToken(ctx context.Context, in *UpdateDeviceToken_Request, opts ...grpc.CallOption) (*UpdateDeviceToken_Response, error)
 	SearchUser(ctx context.Context, in *SearchUser_Request, opts ...grpc.CallOption) (*SearchUser_Response, error)
 	GetEloLeaderboard(ctx context.Context, in *GetEloLeaderboard_Request, opts ...grpc.CallOption) (*GetEloLeaderboard_Response, error)
+	GetEloHistory(ctx context.Context, in *GetEloHistory_Request, opts ...grpc.CallOption) (*GetEloHistory_Response, error)
 }
 
 type usersClient struct {
@@ -108,6 +110,16 @@ func (c *usersClient) GetEloLeaderboard(ctx context.Context, in *GetEloLeaderboa
 	return out, nil
 }
 
+func (c *usersClient) GetEloHistory(ctx context.Context, in *GetEloHistory_Request, opts ...grpc.CallOption) (*GetEloHistory_Response, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetEloHistory_Response)
+	err := c.cc.Invoke(ctx, Users_GetEloHistory_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // UsersServer is the server API for Users service.
 // All implementations must embed UnimplementedUsersServer
 // for forward compatibility.
@@ -118,6 +130,7 @@ type UsersServer interface {
 	UpdateDeviceToken(context.Context, *UpdateDeviceToken_Request) (*UpdateDeviceToken_Response, error)
 	SearchUser(context.Context, *SearchUser_Request) (*SearchUser_Response, error)
 	GetEloLeaderboard(context.Context, *GetEloLeaderboard_Request) (*GetEloLeaderboard_Response, error)
+	GetEloHistory(context.Context, *GetEloHistory_Request) (*GetEloHistory_Response, error)
 	mustEmbedUnimplementedUsersServer()
 }
 
@@ -145,6 +158,9 @@ func (UnimplementedUsersServer) SearchUser(context.Context, *SearchUser_Request)
 }
 func (UnimplementedUsersServer) GetEloLeaderboard(context.Context, *GetEloLeaderboard_Request) (*GetEloLeaderboard_Response, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetEloLeaderboard not implemented")
+}
+func (UnimplementedUsersServer) GetEloHistory(context.Context, *GetEloHistory_Request) (*GetEloHistory_Response, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetEloHistory not implemented")
 }
 func (UnimplementedUsersServer) mustEmbedUnimplementedUsersServer() {}
 func (UnimplementedUsersServer) testEmbeddedByValue()               {}
@@ -275,6 +291,24 @@ func _Users_GetEloLeaderboard_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Users_GetEloHistory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetEloHistory_Request)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(UsersServer).GetEloHistory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Users_GetEloHistory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(UsersServer).GetEloHistory(ctx, req.(*GetEloHistory_Request))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Users_ServiceDesc is the grpc.ServiceDesc for Users service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -305,6 +339,10 @@ var Users_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetEloLeaderboard",
 			Handler:    _Users_GetEloLeaderboard_Handler,
+		},
+		{
+			MethodName: "GetEloHistory",
+			Handler:    _Users_GetEloHistory_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

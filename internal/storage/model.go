@@ -100,6 +100,12 @@ type EloResults struct {
 	Players []EloResultsPlayer
 }
 
+type EloHistoryEntry struct {
+	FinishedAt time.Time
+	OldElo     int64
+	NewElo     int64
+}
+
 type EloStateUser struct {
 	UserId string
 	Elo    int64

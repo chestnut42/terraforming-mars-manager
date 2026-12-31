@@ -73,7 +73,7 @@ func (x CreateGameV2_Board) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use CreateGameV2_Board.Descriptor instead.
 func (CreateGameV2_Board) EnumDescriptor() ([]byte, []int) {
-	return file_pkg_api_services_proto_rawDescGZIP(), []int{7, 0}
+	return file_pkg_api_services_proto_rawDescGZIP(), []int{8, 0}
 }
 
 type Login struct {
@@ -292,6 +292,42 @@ func (*GetEloLeaderboard) Descriptor() ([]byte, []int) {
 	return file_pkg_api_services_proto_rawDescGZIP(), []int{5}
 }
 
+type GetEloHistory struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetEloHistory) Reset() {
+	*x = GetEloHistory{}
+	mi := &file_pkg_api_services_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetEloHistory) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetEloHistory) ProtoMessage() {}
+
+func (x *GetEloHistory) ProtoReflect() protoreflect.Message {
+	mi := &file_pkg_api_services_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetEloHistory.ProtoReflect.Descriptor instead.
+func (*GetEloHistory) Descriptor() ([]byte, []int) {
+	return file_pkg_api_services_proto_rawDescGZIP(), []int{6}
+}
+
 type CreateGame struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -300,7 +336,7 @@ type CreateGame struct {
 
 func (x *CreateGame) Reset() {
 	*x = CreateGame{}
-	mi := &file_pkg_api_services_proto_msgTypes[6]
+	mi := &file_pkg_api_services_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -312,7 +348,7 @@ func (x *CreateGame) String() string {
 func (*CreateGame) ProtoMessage() {}
 
 func (x *CreateGame) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_services_proto_msgTypes[6]
+	mi := &file_pkg_api_services_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -325,7 +361,7 @@ func (x *CreateGame) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateGame.ProtoReflect.Descriptor instead.
 func (*CreateGame) Descriptor() ([]byte, []int) {
-	return file_pkg_api_services_proto_rawDescGZIP(), []int{6}
+	return file_pkg_api_services_proto_rawDescGZIP(), []int{7}
 }
 
 type CreateGameV2 struct {
@@ -336,7 +372,7 @@ type CreateGameV2 struct {
 
 func (x *CreateGameV2) Reset() {
 	*x = CreateGameV2{}
-	mi := &file_pkg_api_services_proto_msgTypes[7]
+	mi := &file_pkg_api_services_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -348,7 +384,7 @@ func (x *CreateGameV2) String() string {
 func (*CreateGameV2) ProtoMessage() {}
 
 func (x *CreateGameV2) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_services_proto_msgTypes[7]
+	mi := &file_pkg_api_services_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -361,7 +397,7 @@ func (x *CreateGameV2) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateGameV2.ProtoReflect.Descriptor instead.
 func (*CreateGameV2) Descriptor() ([]byte, []int) {
-	return file_pkg_api_services_proto_rawDescGZIP(), []int{7}
+	return file_pkg_api_services_proto_rawDescGZIP(), []int{8}
 }
 
 type GetGames struct {
@@ -372,7 +408,7 @@ type GetGames struct {
 
 func (x *GetGames) Reset() {
 	*x = GetGames{}
-	mi := &file_pkg_api_services_proto_msgTypes[8]
+	mi := &file_pkg_api_services_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -384,7 +420,7 @@ func (x *GetGames) String() string {
 func (*GetGames) ProtoMessage() {}
 
 func (x *GetGames) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_services_proto_msgTypes[8]
+	mi := &file_pkg_api_services_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -397,7 +433,7 @@ func (x *GetGames) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGames.ProtoReflect.Descriptor instead.
 func (*GetGames) Descriptor() ([]byte, []int) {
-	return file_pkg_api_services_proto_rawDescGZIP(), []int{8}
+	return file_pkg_api_services_proto_rawDescGZIP(), []int{9}
 }
 
 type Login_Request struct {
@@ -408,7 +444,7 @@ type Login_Request struct {
 
 func (x *Login_Request) Reset() {
 	*x = Login_Request{}
-	mi := &file_pkg_api_services_proto_msgTypes[9]
+	mi := &file_pkg_api_services_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -420,7 +456,7 @@ func (x *Login_Request) String() string {
 func (*Login_Request) ProtoMessage() {}
 
 func (x *Login_Request) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_services_proto_msgTypes[9]
+	mi := &file_pkg_api_services_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -445,7 +481,7 @@ type Login_Response struct {
 
 func (x *Login_Response) Reset() {
 	*x = Login_Response{}
-	mi := &file_pkg_api_services_proto_msgTypes[10]
+	mi := &file_pkg_api_services_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -457,7 +493,7 @@ func (x *Login_Response) String() string {
 func (*Login_Response) ProtoMessage() {}
 
 func (x *Login_Response) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_services_proto_msgTypes[10]
+	mi := &file_pkg_api_services_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -488,7 +524,7 @@ type GetMe_Request struct {
 
 func (x *GetMe_Request) Reset() {
 	*x = GetMe_Request{}
-	mi := &file_pkg_api_services_proto_msgTypes[11]
+	mi := &file_pkg_api_services_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -500,7 +536,7 @@ func (x *GetMe_Request) String() string {
 func (*GetMe_Request) ProtoMessage() {}
 
 func (x *GetMe_Request) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_services_proto_msgTypes[11]
+	mi := &file_pkg_api_services_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -525,7 +561,7 @@ type GetMe_Response struct {
 
 func (x *GetMe_Response) Reset() {
 	*x = GetMe_Response{}
-	mi := &file_pkg_api_services_proto_msgTypes[12]
+	mi := &file_pkg_api_services_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -537,7 +573,7 @@ func (x *GetMe_Response) String() string {
 func (*GetMe_Response) ProtoMessage() {}
 
 func (x *GetMe_Response) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_services_proto_msgTypes[12]
+	mi := &file_pkg_api_services_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -570,7 +606,7 @@ type UpdateMe_Request struct {
 
 func (x *UpdateMe_Request) Reset() {
 	*x = UpdateMe_Request{}
-	mi := &file_pkg_api_services_proto_msgTypes[13]
+	mi := &file_pkg_api_services_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -582,7 +618,7 @@ func (x *UpdateMe_Request) String() string {
 func (*UpdateMe_Request) ProtoMessage() {}
 
 func (x *UpdateMe_Request) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_services_proto_msgTypes[13]
+	mi := &file_pkg_api_services_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -621,7 +657,7 @@ type UpdateMe_Response struct {
 
 func (x *UpdateMe_Response) Reset() {
 	*x = UpdateMe_Response{}
-	mi := &file_pkg_api_services_proto_msgTypes[14]
+	mi := &file_pkg_api_services_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -633,7 +669,7 @@ func (x *UpdateMe_Response) String() string {
 func (*UpdateMe_Response) ProtoMessage() {}
 
 func (x *UpdateMe_Response) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_services_proto_msgTypes[14]
+	mi := &file_pkg_api_services_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -669,7 +705,7 @@ type UpdateDeviceToken_Request struct {
 
 func (x *UpdateDeviceToken_Request) Reset() {
 	*x = UpdateDeviceToken_Request{}
-	mi := &file_pkg_api_services_proto_msgTypes[15]
+	mi := &file_pkg_api_services_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -681,7 +717,7 @@ func (x *UpdateDeviceToken_Request) String() string {
 func (*UpdateDeviceToken_Request) ProtoMessage() {}
 
 func (x *UpdateDeviceToken_Request) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_services_proto_msgTypes[15]
+	mi := &file_pkg_api_services_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -719,7 +755,7 @@ type UpdateDeviceToken_Response struct {
 
 func (x *UpdateDeviceToken_Response) Reset() {
 	*x = UpdateDeviceToken_Response{}
-	mi := &file_pkg_api_services_proto_msgTypes[16]
+	mi := &file_pkg_api_services_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -731,7 +767,7 @@ func (x *UpdateDeviceToken_Response) String() string {
 func (*UpdateDeviceToken_Response) ProtoMessage() {}
 
 func (x *UpdateDeviceToken_Response) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_services_proto_msgTypes[16]
+	mi := &file_pkg_api_services_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -756,7 +792,7 @@ type SearchUser_Request struct {
 
 func (x *SearchUser_Request) Reset() {
 	*x = SearchUser_Request{}
-	mi := &file_pkg_api_services_proto_msgTypes[17]
+	mi := &file_pkg_api_services_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -768,7 +804,7 @@ func (x *SearchUser_Request) String() string {
 func (*SearchUser_Request) ProtoMessage() {}
 
 func (x *SearchUser_Request) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_services_proto_msgTypes[17]
+	mi := &file_pkg_api_services_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -800,7 +836,7 @@ type SearchUser_Response struct {
 
 func (x *SearchUser_Response) Reset() {
 	*x = SearchUser_Response{}
-	mi := &file_pkg_api_services_proto_msgTypes[18]
+	mi := &file_pkg_api_services_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -812,7 +848,7 @@ func (x *SearchUser_Response) String() string {
 func (*SearchUser_Response) ProtoMessage() {}
 
 func (x *SearchUser_Response) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_services_proto_msgTypes[18]
+	mi := &file_pkg_api_services_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -843,7 +879,7 @@ type GetEloLeaderboard_Request struct {
 
 func (x *GetEloLeaderboard_Request) Reset() {
 	*x = GetEloLeaderboard_Request{}
-	mi := &file_pkg_api_services_proto_msgTypes[19]
+	mi := &file_pkg_api_services_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -855,7 +891,7 @@ func (x *GetEloLeaderboard_Request) String() string {
 func (*GetEloLeaderboard_Request) ProtoMessage() {}
 
 func (x *GetEloLeaderboard_Request) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_services_proto_msgTypes[19]
+	mi := &file_pkg_api_services_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -880,7 +916,7 @@ type GetEloLeaderboard_Response struct {
 
 func (x *GetEloLeaderboard_Response) Reset() {
 	*x = GetEloLeaderboard_Response{}
-	mi := &file_pkg_api_services_proto_msgTypes[20]
+	mi := &file_pkg_api_services_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -892,7 +928,7 @@ func (x *GetEloLeaderboard_Response) String() string {
 func (*GetEloLeaderboard_Response) ProtoMessage() {}
 
 func (x *GetEloLeaderboard_Response) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_services_proto_msgTypes[20]
+	mi := &file_pkg_api_services_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -915,6 +951,96 @@ func (x *GetEloLeaderboard_Response) GetUsers() []*User {
 	return nil
 }
 
+type GetEloHistory_Request struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        string                 `protobuf:"bytes,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetEloHistory_Request) Reset() {
+	*x = GetEloHistory_Request{}
+	mi := &file_pkg_api_services_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetEloHistory_Request) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetEloHistory_Request) ProtoMessage() {}
+
+func (x *GetEloHistory_Request) ProtoReflect() protoreflect.Message {
+	mi := &file_pkg_api_services_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetEloHistory_Request.ProtoReflect.Descriptor instead.
+func (*GetEloHistory_Request) Descriptor() ([]byte, []int) {
+	return file_pkg_api_services_proto_rawDescGZIP(), []int{6, 0}
+}
+
+func (x *GetEloHistory_Request) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+type GetEloHistory_Response struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The most recent games of the user, oldest first.
+	// Empty if the user has no rated games.
+	Entries       []*EloHistoryEntry `protobuf:"bytes,1,rep,name=entries,proto3" json:"entries,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetEloHistory_Response) Reset() {
+	*x = GetEloHistory_Response{}
+	mi := &file_pkg_api_services_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetEloHistory_Response) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetEloHistory_Response) ProtoMessage() {}
+
+func (x *GetEloHistory_Response) ProtoReflect() protoreflect.Message {
+	mi := &file_pkg_api_services_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetEloHistory_Response.ProtoReflect.Descriptor instead.
+func (*GetEloHistory_Response) Descriptor() ([]byte, []int) {
+	return file_pkg_api_services_proto_rawDescGZIP(), []int{6, 1}
+}
+
+func (x *GetEloHistory_Response) GetEntries() []*EloHistoryEntry {
+	if x != nil {
+		return x.Entries
+	}
+	return nil
+}
+
 type CreateGame_Request struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Players       []string               `protobuf:"bytes,1,rep,name=players,proto3" json:"players,omitempty"`
@@ -924,7 +1050,7 @@ type CreateGame_Request struct {
 
 func (x *CreateGame_Request) Reset() {
 	*x = CreateGame_Request{}
-	mi := &file_pkg_api_services_proto_msgTypes[21]
+	mi := &file_pkg_api_services_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -936,7 +1062,7 @@ func (x *CreateGame_Request) String() string {
 func (*CreateGame_Request) ProtoMessage() {}
 
 func (x *CreateGame_Request) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_services_proto_msgTypes[21]
+	mi := &file_pkg_api_services_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -949,7 +1075,7 @@ func (x *CreateGame_Request) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateGame_Request.ProtoReflect.Descriptor instead.
 func (*CreateGame_Request) Descriptor() ([]byte, []int) {
-	return file_pkg_api_services_proto_rawDescGZIP(), []int{6, 0}
+	return file_pkg_api_services_proto_rawDescGZIP(), []int{7, 0}
 }
 
 func (x *CreateGame_Request) GetPlayers() []string {
@@ -967,7 +1093,7 @@ type CreateGame_Response struct {
 
 func (x *CreateGame_Response) Reset() {
 	*x = CreateGame_Response{}
-	mi := &file_pkg_api_services_proto_msgTypes[22]
+	mi := &file_pkg_api_services_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -979,7 +1105,7 @@ func (x *CreateGame_Response) String() string {
 func (*CreateGame_Response) ProtoMessage() {}
 
 func (x *CreateGame_Response) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_services_proto_msgTypes[22]
+	mi := &file_pkg_api_services_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -992,7 +1118,7 @@ func (x *CreateGame_Response) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateGame_Response.ProtoReflect.Descriptor instead.
 func (*CreateGame_Response) Descriptor() ([]byte, []int) {
-	return file_pkg_api_services_proto_rawDescGZIP(), []int{6, 1}
+	return file_pkg_api_services_proto_rawDescGZIP(), []int{7, 1}
 }
 
 type CreateGameV2_Request struct {
@@ -1010,7 +1136,7 @@ type CreateGameV2_Request struct {
 
 func (x *CreateGameV2_Request) Reset() {
 	*x = CreateGameV2_Request{}
-	mi := &file_pkg_api_services_proto_msgTypes[23]
+	mi := &file_pkg_api_services_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1022,7 +1148,7 @@ func (x *CreateGameV2_Request) String() string {
 func (*CreateGameV2_Request) ProtoMessage() {}
 
 func (x *CreateGameV2_Request) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_services_proto_msgTypes[23]
+	mi := &file_pkg_api_services_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1035,7 +1161,7 @@ func (x *CreateGameV2_Request) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateGameV2_Request.ProtoReflect.Descriptor instead.
 func (*CreateGameV2_Request) Descriptor() ([]byte, []int) {
-	return file_pkg_api_services_proto_rawDescGZIP(), []int{7, 0}
+	return file_pkg_api_services_proto_rawDescGZIP(), []int{8, 0}
 }
 
 func (x *CreateGameV2_Request) GetPlayers() []string {
@@ -1095,7 +1221,7 @@ type CreateGameV2_Response struct {
 
 func (x *CreateGameV2_Response) Reset() {
 	*x = CreateGameV2_Response{}
-	mi := &file_pkg_api_services_proto_msgTypes[24]
+	mi := &file_pkg_api_services_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1107,7 +1233,7 @@ func (x *CreateGameV2_Response) String() string {
 func (*CreateGameV2_Response) ProtoMessage() {}
 
 func (x *CreateGameV2_Response) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_services_proto_msgTypes[24]
+	mi := &file_pkg_api_services_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1120,7 +1246,7 @@ func (x *CreateGameV2_Response) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateGameV2_Response.ProtoReflect.Descriptor instead.
 func (*CreateGameV2_Response) Descriptor() ([]byte, []int) {
-	return file_pkg_api_services_proto_rawDescGZIP(), []int{7, 1}
+	return file_pkg_api_services_proto_rawDescGZIP(), []int{8, 1}
 }
 
 type GetGames_Request struct {
@@ -1131,7 +1257,7 @@ type GetGames_Request struct {
 
 func (x *GetGames_Request) Reset() {
 	*x = GetGames_Request{}
-	mi := &file_pkg_api_services_proto_msgTypes[25]
+	mi := &file_pkg_api_services_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1143,7 +1269,7 @@ func (x *GetGames_Request) String() string {
 func (*GetGames_Request) ProtoMessage() {}
 
 func (x *GetGames_Request) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_services_proto_msgTypes[25]
+	mi := &file_pkg_api_services_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1156,7 +1282,7 @@ func (x *GetGames_Request) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGames_Request.ProtoReflect.Descriptor instead.
 func (*GetGames_Request) Descriptor() ([]byte, []int) {
-	return file_pkg_api_services_proto_rawDescGZIP(), []int{8, 0}
+	return file_pkg_api_services_proto_rawDescGZIP(), []int{9, 0}
 }
 
 type GetGames_Response struct {
@@ -1168,7 +1294,7 @@ type GetGames_Response struct {
 
 func (x *GetGames_Response) Reset() {
 	*x = GetGames_Response{}
-	mi := &file_pkg_api_services_proto_msgTypes[26]
+	mi := &file_pkg_api_services_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1180,7 +1306,7 @@ func (x *GetGames_Response) String() string {
 func (*GetGames_Response) ProtoMessage() {}
 
 func (x *GetGames_Response) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_services_proto_msgTypes[26]
+	mi := &file_pkg_api_services_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1193,7 +1319,7 @@ func (x *GetGames_Response) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGames_Response.ProtoReflect.Descriptor instead.
 func (*GetGames_Response) Descriptor() ([]byte, []int) {
-	return file_pkg_api_services_proto_rawDescGZIP(), []int{8, 1}
+	return file_pkg_api_services_proto_rawDescGZIP(), []int{9, 1}
 }
 
 func (x *GetGames_Response) GetGames() []*Game {
@@ -1237,7 +1363,12 @@ const file_pkg_api_services_proto_rawDesc = "" +
 	"\x11GetEloLeaderboard\x1a\t\n" +
 	"\aRequest\x1a+\n" +
 	"\bResponse\x12\x1f\n" +
-	"\x05users\x18\x01 \x03(\v2\t.api.UserR\x05users\"=\n" +
+	"\x05users\x18\x01 \x03(\v2\t.api.UserR\x05users\"o\n" +
+	"\rGetEloHistory\x1a\"\n" +
+	"\aRequest\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\tR\x06userId\x1a:\n" +
+	"\bResponse\x12.\n" +
+	"\aentries\x18\x01 \x03(\v2\x14.api.EloHistoryEntryR\aentries\"=\n" +
 	"\n" +
 	"CreateGame\x1a#\n" +
 	"\aRequest\x12\x18\n" +
@@ -1267,7 +1398,7 @@ const file_pkg_api_services_proto_rawDesc = "" +
 	"\bGetGames\x1a\t\n" +
 	"\aRequest\x1a+\n" +
 	"\bResponse\x12\x1f\n" +
-	"\x05games\x18\x01 \x03(\v2\t.api.GameR\x05games2\xcc\x05\n" +
+	"\x05games\x18\x01 \x03(\v2\t.api.GameR\x05games2\xdd\x06\n" +
 	"\x05Users\x12c\n" +
 	"\x05Login\x12\x12.api.Login.Request\x1a\x13.api.Login.Response\"1\x92A\x0eb\f\n" +
 	"\n" +
@@ -1293,7 +1424,11 @@ const file_pkg_api_services_proto_rawDesc = "" +
 	"\x11GetEloLeaderboard\x12\x1e.api.GetEloLeaderboard.Request\x1a\x1f.api.GetEloLeaderboard.Response\"4\x92A\x0eb\f\n" +
 	"\n" +
 	"\n" +
-	"\x06Bearer\x12\x00\x82\xd3\xe4\x93\x02\x1d\x12\x1b/manager/api/v1/leaderboard2\xe1\x02\n" +
+	"\x06Bearer\x12\x00\x82\xd3\xe4\x93\x02\x1d\x12\x1b/manager/api/v1/leaderboard\x12\x8e\x01\n" +
+	"\rGetEloHistory\x12\x1a.api.GetEloHistory.Request\x1a\x1b.api.GetEloHistory.Response\"D\x92A\x0eb\f\n" +
+	"\n" +
+	"\n" +
+	"\x06Bearer\x12\x00\x82\xd3\xe4\x93\x02-\x12+/manager/api/v1/users/{user_id}/elo-history2\xe1\x02\n" +
 	"\x05Games\x12q\n" +
 	"\n" +
 	"CreateGame\x12\x17.api.CreateGame.Request\x1a\x18.api.CreateGame.Response\"0\x92A\x0eb\f\n" +
@@ -1326,7 +1461,7 @@ func file_pkg_api_services_proto_rawDescGZIP() []byte {
 }
 
 var file_pkg_api_services_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_pkg_api_services_proto_msgTypes = make([]protoimpl.MessageInfo, 27)
+var file_pkg_api_services_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
 var file_pkg_api_services_proto_goTypes = []any{
 	(CreateGameV2_Board)(0),            // 0: api.CreateGameV2.Board
 	(*Login)(nil),                      // 1: api.Login
@@ -1335,63 +1470,70 @@ var file_pkg_api_services_proto_goTypes = []any{
 	(*UpdateDeviceToken)(nil),          // 4: api.UpdateDeviceToken
 	(*SearchUser)(nil),                 // 5: api.SearchUser
 	(*GetEloLeaderboard)(nil),          // 6: api.GetEloLeaderboard
-	(*CreateGame)(nil),                 // 7: api.CreateGame
-	(*CreateGameV2)(nil),               // 8: api.CreateGameV2
-	(*GetGames)(nil),                   // 9: api.GetGames
-	(*Login_Request)(nil),              // 10: api.Login.Request
-	(*Login_Response)(nil),             // 11: api.Login.Response
-	(*GetMe_Request)(nil),              // 12: api.GetMe.Request
-	(*GetMe_Response)(nil),             // 13: api.GetMe.Response
-	(*UpdateMe_Request)(nil),           // 14: api.UpdateMe.Request
-	(*UpdateMe_Response)(nil),          // 15: api.UpdateMe.Response
-	(*UpdateDeviceToken_Request)(nil),  // 16: api.UpdateDeviceToken.Request
-	(*UpdateDeviceToken_Response)(nil), // 17: api.UpdateDeviceToken.Response
-	(*SearchUser_Request)(nil),         // 18: api.SearchUser.Request
-	(*SearchUser_Response)(nil),        // 19: api.SearchUser.Response
-	(*GetEloLeaderboard_Request)(nil),  // 20: api.GetEloLeaderboard.Request
-	(*GetEloLeaderboard_Response)(nil), // 21: api.GetEloLeaderboard.Response
-	(*CreateGame_Request)(nil),         // 22: api.CreateGame.Request
-	(*CreateGame_Response)(nil),        // 23: api.CreateGame.Response
-	(*CreateGameV2_Request)(nil),       // 24: api.CreateGameV2.Request
-	(*CreateGameV2_Response)(nil),      // 25: api.CreateGameV2.Response
-	(*GetGames_Request)(nil),           // 26: api.GetGames.Request
-	(*GetGames_Response)(nil),          // 27: api.GetGames.Response
-	(*User)(nil),                       // 28: api.User
-	(PlayerColor)(0),                   // 29: api.PlayerColor
-	(*Game)(nil),                       // 30: api.Game
+	(*GetEloHistory)(nil),              // 7: api.GetEloHistory
+	(*CreateGame)(nil),                 // 8: api.CreateGame
+	(*CreateGameV2)(nil),               // 9: api.CreateGameV2
+	(*GetGames)(nil),                   // 10: api.GetGames
+	(*Login_Request)(nil),              // 11: api.Login.Request
+	(*Login_Response)(nil),             // 12: api.Login.Response
+	(*GetMe_Request)(nil),              // 13: api.GetMe.Request
+	(*GetMe_Response)(nil),             // 14: api.GetMe.Response
+	(*UpdateMe_Request)(nil),           // 15: api.UpdateMe.Request
+	(*UpdateMe_Response)(nil),          // 16: api.UpdateMe.Response
+	(*UpdateDeviceToken_Request)(nil),  // 17: api.UpdateDeviceToken.Request
+	(*UpdateDeviceToken_Response)(nil), // 18: api.UpdateDeviceToken.Response
+	(*SearchUser_Request)(nil),         // 19: api.SearchUser.Request
+	(*SearchUser_Response)(nil),        // 20: api.SearchUser.Response
+	(*GetEloLeaderboard_Request)(nil),  // 21: api.GetEloLeaderboard.Request
+	(*GetEloLeaderboard_Response)(nil), // 22: api.GetEloLeaderboard.Response
+	(*GetEloHistory_Request)(nil),      // 23: api.GetEloHistory.Request
+	(*GetEloHistory_Response)(nil),     // 24: api.GetEloHistory.Response
+	(*CreateGame_Request)(nil),         // 25: api.CreateGame.Request
+	(*CreateGame_Response)(nil),        // 26: api.CreateGame.Response
+	(*CreateGameV2_Request)(nil),       // 27: api.CreateGameV2.Request
+	(*CreateGameV2_Response)(nil),      // 28: api.CreateGameV2.Response
+	(*GetGames_Request)(nil),           // 29: api.GetGames.Request
+	(*GetGames_Response)(nil),          // 30: api.GetGames.Response
+	(*User)(nil),                       // 31: api.User
+	(PlayerColor)(0),                   // 32: api.PlayerColor
+	(*EloHistoryEntry)(nil),            // 33: api.EloHistoryEntry
+	(*Game)(nil),                       // 34: api.Game
 }
 var file_pkg_api_services_proto_depIdxs = []int32{
-	28, // 0: api.Login.Response.user:type_name -> api.User
-	28, // 1: api.GetMe.Response.user:type_name -> api.User
-	29, // 2: api.UpdateMe.Request.color:type_name -> api.PlayerColor
-	28, // 3: api.UpdateMe.Response.user:type_name -> api.User
-	28, // 4: api.SearchUser.Response.users:type_name -> api.User
-	28, // 5: api.GetEloLeaderboard.Response.users:type_name -> api.User
-	0,  // 6: api.CreateGameV2.Request.board:type_name -> api.CreateGameV2.Board
-	30, // 7: api.GetGames.Response.games:type_name -> api.Game
-	10, // 8: api.Users.Login:input_type -> api.Login.Request
-	12, // 9: api.Users.GetMe:input_type -> api.GetMe.Request
-	14, // 10: api.Users.UpdateMe:input_type -> api.UpdateMe.Request
-	16, // 11: api.Users.UpdateDeviceToken:input_type -> api.UpdateDeviceToken.Request
-	18, // 12: api.Users.SearchUser:input_type -> api.SearchUser.Request
-	20, // 13: api.Users.GetEloLeaderboard:input_type -> api.GetEloLeaderboard.Request
-	22, // 14: api.Games.CreateGame:input_type -> api.CreateGame.Request
-	24, // 15: api.Games.CreateGameV2:input_type -> api.CreateGameV2.Request
-	26, // 16: api.Games.GetGames:input_type -> api.GetGames.Request
-	11, // 17: api.Users.Login:output_type -> api.Login.Response
-	13, // 18: api.Users.GetMe:output_type -> api.GetMe.Response
-	15, // 19: api.Users.UpdateMe:output_type -> api.UpdateMe.Response
-	17, // 20: api.Users.UpdateDeviceToken:output_type -> api.UpdateDeviceToken.Response
-	19, // 21: api.Users.SearchUser:output_type -> api.SearchUser.Response
-	21, // 22: api.Users.GetEloLeaderboard:output_type -> api.GetEloLeaderboard.Response
-	23, // 23: api.Games.CreateGame:output_type -> api.CreateGame.Response
-	25, // 24: api.Games.CreateGameV2:output_type -> api.CreateGameV2.Response
-	27, // 25: api.Games.GetGames:output_type -> api.GetGames.Response
-	17, // [17:26] is the sub-list for method output_type
-	8,  // [8:17] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	31, // 0: api.Login.Response.user:type_name -> api.User
+	31, // 1: api.GetMe.Response.user:type_name -> api.User
+	32, // 2: api.UpdateMe.Request.color:type_name -> api.PlayerColor
+	31, // 3: api.UpdateMe.Response.user:type_name -> api.User
+	31, // 4: api.SearchUser.Response.users:type_name -> api.User
+	31, // 5: api.GetEloLeaderboard.Response.users:type_name -> api.User
+	33, // 6: api.GetEloHistory.Response.entries:type_name -> api.EloHistoryEntry
+	0,  // 7: api.CreateGameV2.Request.board:type_name -> api.CreateGameV2.Board
+	34, // 8: api.GetGames.Response.games:type_name -> api.Game
+	11, // 9: api.Users.Login:input_type -> api.Login.Request
+	13, // 10: api.Users.GetMe:input_type -> api.GetMe.Request
+	15, // 11: api.Users.UpdateMe:input_type -> api.UpdateMe.Request
+	17, // 12: api.Users.UpdateDeviceToken:input_type -> api.UpdateDeviceToken.Request
+	19, // 13: api.Users.SearchUser:input_type -> api.SearchUser.Request
+	21, // 14: api.Users.GetEloLeaderboard:input_type -> api.GetEloLeaderboard.Request
+	23, // 15: api.Users.GetEloHistory:input_type -> api.GetEloHistory.Request
+	25, // 16: api.Games.CreateGame:input_type -> api.CreateGame.Request
+	27, // 17: api.Games.CreateGameV2:input_type -> api.CreateGameV2.Request
+	29, // 18: api.Games.GetGames:input_type -> api.GetGames.Request
+	12, // 19: api.Users.Login:output_type -> api.Login.Response
+	14, // 20: api.Users.GetMe:output_type -> api.GetMe.Response
+	16, // 21: api.Users.UpdateMe:output_type -> api.UpdateMe.Response
+	18, // 22: api.Users.UpdateDeviceToken:output_type -> api.UpdateDeviceToken.Response
+	20, // 23: api.Users.SearchUser:output_type -> api.SearchUser.Response
+	22, // 24: api.Users.GetEloLeaderboard:output_type -> api.GetEloLeaderboard.Response
+	24, // 25: api.Users.GetEloHistory:output_type -> api.GetEloHistory.Response
+	26, // 26: api.Games.CreateGame:output_type -> api.CreateGame.Response
+	28, // 27: api.Games.CreateGameV2:output_type -> api.CreateGameV2.Response
+	30, // 28: api.Games.GetGames:output_type -> api.GetGames.Response
+	19, // [19:29] is the sub-list for method output_type
+	9,  // [9:19] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_pkg_api_services_proto_init() }
@@ -1406,7 +1548,7 @@ func file_pkg_api_services_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pkg_api_services_proto_rawDesc), len(file_pkg_api_services_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   27,
+			NumMessages:   30,
 			NumExtensions: 0,
 			NumServices:   2,
 		},

@@ -9,6 +9,7 @@ import (
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"github.com/chestnut42/terraforming-mars-manager/internal/auth"
 	"github.com/chestnut42/terraforming-mars-manager/internal/framework/httpx"
@@ -20,6 +21,7 @@ import (
 const (
 	newPlayerPrefix  = "Player "
 	leaderboardLimit = 50
+	eloHistoryLimit  = 15
 )
 
 func (s *Service) Login(ctx context.Context, _ *api.Login_Request) (*api.Login_Response, error) {
@@ -174,6 +176,29 @@ func (s *Service) GetEloLeaderboard(ctx context.Context, req *api.GetEloLeaderbo
 	}
 	return &api.GetEloLeaderboard_Response{
 		Users: respUsers,
+	}, nil
+}
+
+func (s *Service) GetEloHistory(ctx context.Context, req *api.GetEloHistory_Request) (*api.GetEloHistory_Response, error) {
+	if _, ok := auth.UserFromContext(ctx); !ok {
+		return nil, status.Error(codes.Unauthenticated, "user not found")
+	}
+
+	history, err := s.storage.GetEloHistory(ctx, req.GetUserId(), eloHistoryLimit)
+	if err != nil {
+		return nil, status.Error(codes.Internal, err.Error())
+	}
+
+	entries := make([]*api.EloHistoryEntry, len(history))
+	for i, entry := range history {
+		entries[i] = &api.EloHistoryEntry{
+			FinishedAt: timestamppb.New(entry.FinishedAt),
+			OldElo:     int32(entry.OldElo),
+			NewElo:     int32(entry.NewElo),
+		}
+	}
+	return &api.GetEloHistory_Response{
+		Entries: entries,
 	}, nil
 }
 

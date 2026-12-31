@@ -32,6 +32,13 @@ message User {
   int32 elo = 5;
 }
 
+// EloHistoryEntry is an elo change caused by a single finished game.
+message EloHistoryEntry {
+  google.protobuf.Timestamp finished_at = 1;
+  int32 old_elo = 2;
+  int32 new_elo = 3;
+}
+
 message Game {
   string play_url = 1;
   google.protobuf.Timestamp created_at = 2;

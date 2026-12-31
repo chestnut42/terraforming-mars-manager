@@ -315,6 +315,45 @@
         ]
       }
     },
+    "/manager/api/v1/users/{userId}/elo-history": {
+      "get": {
+        "operationId": "Users_GetEloHistory",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/apiGetEloHistoryResponse"
+            }
+          },
+          "401": {
+            "description": "You have provided no authorization token or the token provided is invalid.",
+            "schema": {}
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Users"
+        ],
+        "security": [
+          {
+            "Bearer": []
+          }
+        ]
+      }
+    },
     "/manager/api/v2/game": {
       "post": {
         "operationId": "Games_CreateGameV2",
@@ -414,6 +453,24 @@
     "apiCreateGameV2Response": {
       "type": "object"
     },
+    "apiEloHistoryEntry": {
+      "type": "object",
+      "properties": {
+        "finishedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "oldElo": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "newElo": {
+          "type": "integer",
+          "format": "int32"
+        }
+      },
+      "description": "EloHistoryEntry is an elo change caused by a single finished game."
+    },
     "apiGame": {
       "type": "object",
       "properties": {
@@ -448,6 +505,19 @@
         "GAME_STATUS_FINISHED"
       ],
       "default": "GAME_STATUS_IN_PROGRESS"
+    },
+    "apiGetEloHistoryResponse": {
+      "type": "object",
+      "properties": {
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/apiEloHistoryEntry"
+          },
+          "description": "The most recent games of the user, oldest first.\nEmpty if the user has no rated games."
+        }
+      }
     },
     "apiGetEloLeaderboardResponse": {
       "type": "object",

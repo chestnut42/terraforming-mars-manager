@@ -215,6 +215,67 @@ func (x *User) GetElo() int32 {
 	return 0
 }
 
+// EloHistoryEntry is an elo change caused by a single finished game.
+type EloHistoryEntry struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	FinishedAt    *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=finished_at,json=finishedAt,proto3" json:"finished_at,omitempty"`
+	OldElo        int32                  `protobuf:"varint,2,opt,name=old_elo,json=oldElo,proto3" json:"old_elo,omitempty"`
+	NewElo        int32                  `protobuf:"varint,3,opt,name=new_elo,json=newElo,proto3" json:"new_elo,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EloHistoryEntry) Reset() {
+	*x = EloHistoryEntry{}
+	mi := &file_pkg_api_user_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EloHistoryEntry) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EloHistoryEntry) ProtoMessage() {}
+
+func (x *EloHistoryEntry) ProtoReflect() protoreflect.Message {
+	mi := &file_pkg_api_user_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EloHistoryEntry.ProtoReflect.Descriptor instead.
+func (*EloHistoryEntry) Descriptor() ([]byte, []int) {
+	return file_pkg_api_user_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *EloHistoryEntry) GetFinishedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.FinishedAt
+	}
+	return nil
+}
+
+func (x *EloHistoryEntry) GetOldElo() int32 {
+	if x != nil {
+		return x.OldElo
+	}
+	return 0
+}
+
+func (x *EloHistoryEntry) GetNewElo() int32 {
+	if x != nil {
+		return x.NewElo
+	}
+	return 0
+}
+
 type Game struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PlayUrl       string                 `protobuf:"bytes,1,opt,name=play_url,json=playUrl,proto3" json:"play_url,omitempty"`
@@ -229,7 +290,7 @@ type Game struct {
 
 func (x *Game) Reset() {
 	*x = Game{}
-	mi := &file_pkg_api_user_proto_msgTypes[1]
+	mi := &file_pkg_api_user_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -241,7 +302,7 @@ func (x *Game) String() string {
 func (*Game) ProtoMessage() {}
 
 func (x *Game) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_api_user_proto_msgTypes[1]
+	mi := &file_pkg_api_user_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -254,7 +315,7 @@ func (x *Game) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Game.ProtoReflect.Descriptor instead.
 func (*Game) Descriptor() ([]byte, []int) {
-	return file_pkg_api_user_proto_rawDescGZIP(), []int{1}
+	return file_pkg_api_user_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *Game) GetPlayUrl() string {
@@ -310,7 +371,12 @@ const file_pkg_api_user_proto_rawDesc = "" +
 	"\x05color\x18\x03 \x01(\x0e2\x10.api.PlayerColorR\x05color\x129\n" +
 	"\n" +
 	"created_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x10\n" +
-	"\x03elo\x18\x05 \x01(\x05R\x03elo\"\x88\x02\n" +
+	"\x03elo\x18\x05 \x01(\x05R\x03elo\"\x80\x01\n" +
+	"\x0fEloHistoryEntry\x12;\n" +
+	"\vfinished_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
+	"finishedAt\x12\x17\n" +
+	"\aold_elo\x18\x02 \x01(\x05R\x06oldElo\x12\x17\n" +
+	"\anew_elo\x18\x03 \x01(\x05R\x06newElo\"\x88\x02\n" +
 	"\x04Game\x12\x19\n" +
 	"\bplay_url\x18\x01 \x01(\tR\aplayUrl\x129\n" +
 	"\n" +
@@ -353,25 +419,27 @@ func file_pkg_api_user_proto_rawDescGZIP() []byte {
 }
 
 var file_pkg_api_user_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_pkg_api_user_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_pkg_api_user_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_pkg_api_user_proto_goTypes = []any{
 	(PlayerColor)(0),              // 0: api.PlayerColor
 	(GameStatus)(0),               // 1: api.GameStatus
 	(*User)(nil),                  // 2: api.User
-	(*Game)(nil),                  // 3: api.Game
-	(*timestamppb.Timestamp)(nil), // 4: google.protobuf.Timestamp
+	(*EloHistoryEntry)(nil),       // 3: api.EloHistoryEntry
+	(*Game)(nil),                  // 4: api.Game
+	(*timestamppb.Timestamp)(nil), // 5: google.protobuf.Timestamp
 }
 var file_pkg_api_user_proto_depIdxs = []int32{
 	0, // 0: api.User.color:type_name -> api.PlayerColor
-	4, // 1: api.User.created_at:type_name -> google.protobuf.Timestamp
-	4, // 2: api.Game.created_at:type_name -> google.protobuf.Timestamp
-	4, // 3: api.Game.expires_at:type_name -> google.protobuf.Timestamp
-	1, // 4: api.Game.status:type_name -> api.GameStatus
-	5, // [5:5] is the sub-list for method output_type
-	5, // [5:5] is the sub-list for method input_type
-	5, // [5:5] is the sub-list for extension type_name
-	5, // [5:5] is the sub-list for extension extendee
-	0, // [0:5] is the sub-list for field type_name
+	5, // 1: api.User.created_at:type_name -> google.protobuf.Timestamp
+	5, // 2: api.EloHistoryEntry.finished_at:type_name -> google.protobuf.Timestamp
+	5, // 3: api.Game.created_at:type_name -> google.protobuf.Timestamp
+	5, // 4: api.Game.expires_at:type_name -> google.protobuf.Timestamp
+	1, // 5: api.Game.status:type_name -> api.GameStatus
+	6, // [6:6] is the sub-list for method output_type
+	6, // [6:6] is the sub-list for method input_type
+	6, // [6:6] is the sub-list for extension type_name
+	6, // [6:6] is the sub-list for extension extendee
+	0, // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_pkg_api_user_proto_init() }
@@ -385,7 +453,7 @@ func file_pkg_api_user_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pkg_api_user_proto_rawDesc), len(file_pkg_api_user_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   2,
+			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"slices"
 	"time"
 )
 
@@ -13,6 +14,7 @@ type Storage struct {
 
 	getActiveGames        *sql.Stmt
 	getActiveUsers        *sql.Stmt
+	getEloHistory         *sql.Stmt
 	getGameByPlayerId     *sql.Stmt
 	getGamePlayersAndElo  *sql.Stmt
 	getGamesByUserId      *sql.Stmt
@@ -51,6 +53,17 @@ func New(db *sql.DB) (*Storage, error) {
 	`)
 	if err != nil {
 		return nil, fmt.Errorf("failed to prepare getActiveUsers: %w", err)
+	}
+
+	getEloHistory, err := db.Prepare(`
+		SELECT manager_games.finished_at, (player->>'OldElo')::BIGINT, (player->>'NewElo')::BIGINT
+			FROM manager_game_players INNER JOIN manager_games ON manager_game_players.game_id = manager_games.id
+			CROSS JOIN LATERAL jsonb_array_elements(manager_games.elo_results->'Players') AS player
+			WHERE manager_game_players.user_id = $1 AND player->>'UserId' = manager_game_players.user_id
+			ORDER BY manager_games.finished_at DESC LIMIT $2
+	`)
+	if err != nil {
+		return nil, fmt.Errorf("failed to prepare getEloHistory: %w", err)
 	}
 
 	getGameByPlayerId, err := db.Prepare(`
@@ -211,6 +224,7 @@ func New(db *sql.DB) (*Storage, error) {
 
 		getActiveGames:        getActiveGames,
 		getActiveUsers:        getActiveUsers,
+		getEloHistory:         getEloHistory,
 		getGameByPlayerId:     getGameByPlayerId,
 		getGamePlayersAndElo:  getGamePlayersAndElo,
 		getGamesByUserId:      getGamesByUserId,
@@ -622,4 +636,29 @@ func (s *Storage) GetLeaderboard(ctx context.Context, ut UserType, limit int64) 
 		return nil, ErrNotFound
 	}
 	return users, nil
+}
+
+// GetEloHistory returns elo changes of the latest rated games of the user, oldest first.
+// The result is empty if the user has no rated games.
+func (s *Storage) GetEloHistory(ctx context.Context, userId string, limit int64) ([]*EloHistoryEntry, error) {
+	rows, err := s.getEloHistory.QueryContext(ctx, userId, limit)
+	if err != nil {
+		return nil, fmt.Errorf("failed to query getEloHistory: %w", err)
+	}
+	defer rows.Close() //nolint:errcheck
+
+	entries := make([]*EloHistoryEntry, 0, limit)
+	for rows.Next() {
+		entry := EloHistoryEntry{}
+		if err := rows.Scan(&entry.FinishedAt, &entry.OldElo, &entry.NewElo); err != nil {
+			return nil, fmt.Errorf("failed to scan a row getEloHistory: %w", err)
+		}
+		entries = append(entries, &entry)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("failed to iterate over rows getEloHistory: %w", err)
+	}
+
+	slices.Reverse(entries)
+	return entries, nil
 }

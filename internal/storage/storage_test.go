@@ -934,6 +934,82 @@ func TestStorage(t *testing.T) {
 	})
 }
 
+func TestStorage_GetEloHistory(t *testing.T) {
+	t.Parallel()
+
+	storage := prepareStorage(t)
+	ctx := context.Background()
+
+	now := time.Now().Truncate(time.Second)
+	storage.nowFunc = func() time.Time { return now }
+	for _, u := range []UpsertUser{
+		{UserId: "user1", Nickname: "user 1"},
+		{UserId: "user2", Nickname: "user 2"},
+		{UserId: "user3", Nickname: "user 3"},
+	} {
+		assert.NilError(t, storage.UpsertUser(ctx, u))
+	}
+
+	finishGame := func(gameId string, finishedAt time.Time, users ...string) {
+		game := &Game{GameId: gameId, SpectatorId: "s " + gameId, ExpiresAt: now.Add(time.Hour)}
+		colors := []Color{ColorBlue, ColorRed}
+		for i, u := range users {
+			game.Players = append(game.Players, Player{UserId: u, PlayerId: gameId + " " + u, Color: colors[i]})
+		}
+		assert.NilError(t, storage.CreateGame(ctx, game))
+
+		storage.nowFunc = func() time.Time { return finishedAt }
+		assert.NilError(t, storage.UpdateGameResults(ctx, gameId, &GameResults{Raw: map[string]any{"some": "data"}}))
+	}
+	// The first player of the game always wins 10 points
+	rateGame := func() {
+		assert.NilError(t, storage.UpdateElo(ctx, func(_ context.Context, state EloUpdateState) (EloResults, error) {
+			var results EloResults
+			for _, u := range state.Users {
+				delta := int64(-10)
+				if u.UserId == state.Game.Players[0].UserId {
+					delta = 10
+				}
+				results.Players = append(results.Players, EloResultsPlayer{
+					UserId: u.UserId, OldElo: u.Elo, NewElo: u.Elo + delta,
+				})
+			}
+			return results, nil
+		}))
+	}
+
+	finishGame("g1", now.Add(1*time.Minute), "user1", "user2")
+	rateGame()
+	finishGame("g2", now.Add(2*time.Minute), "user2", "user3") // without user1
+	rateGame()
+	finishGame("g3", now.Add(3*time.Minute), "user1", "user3")
+	rateGame()
+	finishGame("g4", now.Add(4*time.Minute), "user2", "user1")
+	rateGame()
+	finishGame("g5", now.Add(5*time.Minute), "user1", "user2") // finished, but not rated yet
+
+	entry1 := &EloHistoryEntry{FinishedAt: now.Add(1 * time.Minute), OldElo: 1000, NewElo: 1010}
+	entry3 := &EloHistoryEntry{FinishedAt: now.Add(3 * time.Minute), OldElo: 1010, NewElo: 1020}
+	entry4 := &EloHistoryEntry{FinishedAt: now.Add(4 * time.Minute), OldElo: 1020, NewElo: 1010}
+
+	for _, tt := range []struct {
+		name   string
+		userId string
+		limit  int64
+		want   []*EloHistoryEntry
+	}{
+		{name: "all games, oldest first", userId: "user1", limit: 10, want: []*EloHistoryEntry{entry1, entry3, entry4}},
+		{name: "limit keeps the latest games", userId: "user1", limit: 2, want: []*EloHistoryEntry{entry3, entry4}},
+		{name: "unknown user", userId: "unknown", limit: 10, want: []*EloHistoryEntry{}},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			got, err := storage.GetEloHistory(ctx, tt.userId, tt.limit)
+			assert.NilError(t, err)
+			assert.DeepEqual(t, tt.want, got)
+		})
+	}
+}
+
 func prepareStorage(t *testing.T) *Storage {
 	const (
 		prepareTimeout = time.Second * 10

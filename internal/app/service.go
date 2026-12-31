@@ -10,6 +10,7 @@ import (
 )
 
 type Storage interface {
+	GetEloHistory(ctx context.Context, userId string, limit int64) ([]*storage.EloHistoryEntry, error)
 	GetLeaderboard(ctx context.Context, ut storage.UserType, limit int64) ([]*storage.User, error)
 	GetUserById(ctx context.Context, userId string) (*storage.User, error)
 	GetUserByNickname(ctx context.Context, nickname string) (*storage.User, error)

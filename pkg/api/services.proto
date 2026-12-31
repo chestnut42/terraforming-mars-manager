@@ -85,6 +85,15 @@ service Users {
       security: { security_requirement { key: "Bearer" }}
     };
   }
+
+  rpc GetEloHistory(GetEloHistory.Request) returns (GetEloHistory.Response) {
+    option (google.api.http) = {
+      get: "/manager/api/v1/users/{user_id}/elo-history"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      security: { security_requirement { key: "Bearer" }}
+    };
+  }
 }
 
 
@@ -143,6 +152,18 @@ message GetEloLeaderboard {
 
   message Response {
     repeated User users = 1;
+  }
+}
+
+message GetEloHistory {
+  message Request {
+    string user_id = 1;
+  }
+
+  message Response {
+    // The most recent games of the user, oldest first.
+    // Empty if the user has no rated games.
+    repeated EloHistoryEntry entries = 1;
   }
 }
 
